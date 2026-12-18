@@ -1,6 +1,6 @@
 ---
 name: circular-world-film
-description: Create a tactile, grainy circular-horizon art film for any theme, culture or region, using a locked 20.08-second edit, progressive vintage type and a matching opening/closing scene. Includes a still-image slow-zoom route and a genuine image-to-video route, concept intake, prompt batches, provider routing and a portable frame-accurate renderer.
+description: Create a tactile, grainy circular-horizon or subject-geometry art film for any theme, culture or region, using a locked 20.08-second edit, progressive vintage type and a matching opening/closing scene. Includes a still-image slow-zoom route, a genuine image-to-video route, backward-compatible arc and subject_geometry framing modes, concept intake, prompt batches, provider routing and a portable frame-accurate renderer.
 ---
 
 # Circular World Film · 咫尺万象
@@ -22,7 +22,11 @@ Reuse the user's existing answers. Obtain **theme/concept, cultural or regional 
 
 Determine what the film says, not merely which country's symbols to insert. A country can contain many periods, communities and craft traditions. Research unfamiliar materials using relevant primary museum, craft, scientific or architectural sources; record source links with the proposed subjects. Do not label generic objects as culturally exclusive.
 
-Create a diverse scene bank with **37 distinct subjects** before generation. Each subject must offer a believable circular edge, shallow convex silhouette, or a justified geometry/abacus exception. Include microscopic/liquid life, plants, craft, objects and architecture where appropriate to the concept. Keep microscopic and cosmic bridges if useful, but do not force Chinese objects, Earth, a particular religion or any country into an unrelated brief. The opening and ending must share the **same scene01 asset**; Earth is the reference default, not a universal theme requirement.
+Create a diverse scene bank with **37 distinct subjects** before generation. Choose the framing mode in `brief.json` (`composition_mode`) — or override individual rows in `scene-bank.json`:
+- `"arc"` (default): original recurring broad shallow convex edge / justified geometry exception, suited to vessels, macro materials and micro-worlds.
+- `"subject_geometry"`: preserves each subject's authentic silhouette and crisp geometric features (architectural lines, radial/bilateral symmetry, strong horizons, diagonals, natural vessel rims) without warping non-round subjects or adding artificial semicircular masks. The soul of the style is **frame-accurate beat-synced transitions (`卡点转场`) + bold geometric subjects + quiet upper negative space**; curved horizons appear naturally where objects have them.
+
+Include microscopic/liquid life, plants, craft, objects and architecture where appropriate to the concept. Keep microscopic and cosmic bridges if useful, but do not force Chinese objects, Earth, a particular religion or any country into an unrelated brief. The opening and ending must share the **same scene01 asset**; Earth is the reference default, not a universal theme requirement.
 
 ## 2. Choose one of two routes
 
@@ -40,7 +44,7 @@ Both routes preserve **25 fps, 502 frames, 20.08 s, 38 logical shots, 37 unique 
 3. Prefer an available native generation tool. For Codex, prefer GPT Image 2.5 when the tool explicitly exposes that backend; a tool with no model selector cannot prove it used 2.5. If exact 2.5 is required, use a verified authorized route exposing the actual model ID. See provider routing; never pretend unavailable tools exist.
 4. Use user-provided images when suitable. For text-to-image generate without uploaded references; for a chosen image-edit route, inspect and attach the actual references using supported interfaces.
 5. Submit independent stills in bounded batches. Once a submission is acknowledged, prepare the next; do not serialize the entire production by waiting for one video to finish before preparing the next still. Track `scene_id → prompt → provider job ID → downloaded file`. Respect the provider's real concurrency limit and the user's budget.
-6. Inspect the pixels. Reject a complete little object floating in the center, a concave bowl-shaped silhouette, empty/flat material, wrong cultural form, extra lettering or a bad anchor. Revise the specific failure rather than indefinitely rolling the same prompt. Attempt limits belong to the new brief, not a previous project's credit budget.
+6. Inspect the pixels. In default `"arc"` mode, reject a complete little object floating in the center, a concave bowl-shaped silhouette or a bad arc anchor; in `"subject_geometry"` mode, reject artificial semicircular masks/cutouts, forced dome distortion, cluttered upper backgrounds colliding with titles, or weak/unrecognizable silhouettes. In both modes, reject empty/flat material, wrong cultural form or extra lettering. Revise the specific failure rather than indefinitely rolling the same prompt. Attempt limits belong to the new brief, not a previous project's credit budget.
 7. For `video`, batch-submit approved first frames with their motion prompts; collect originals, inspect full clips and the precise edit windows. The frame must genuinely move during the short excerpt. Camera drift, light/refraction and liquid motion should remain plausible; architecture, coins and carved patterns must remain rigid.
 
 Maintain a generation ledger with attempts, known/unknown outcome, actual backend, dimensions, quoted cost and output file. Retry an uncertain submission only after checking whether it already exists. Download failure is not generation failure.
